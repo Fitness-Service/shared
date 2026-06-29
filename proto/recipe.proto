@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package recipe;
+
+option go_package = "github.com/Fitness-Service/shared/proto/recipe";
+
+service RecipeService {
+  rpc GetAllRecipes (Empty) returns (RecipeList);
+  rpc GetRecipe (GetRecipeRequest) returns (Recipe);
+  rpc SuggestByIngredients (IngredientRequest) returns (RecipeList);
+  rpc SuggestByGoal (GoalRequest) returns (RecipeList);
+  rpc CreateRecipe (CreateRecipeRequest) returns (Recipe);
+}
+
+message Empty {}
+
+message GetRecipeRequest {
+  string id = 1;
+}
+
+message IngredientRequest {
+  repeated string ingredients = 1;
+}
+
+message GoalRequest {
+  string goal = 1;
+}
+
+message CreateRecipeRequest {
+  string name = 1;
+  repeated string ingredients = 2;
+  int32 calories = 3;
+  double protein = 4;
+  double fats = 5;
+  double carbs = 6;
+  string goal = 7;
+  repeated string tags = 8;
+  int32 prep_time = 9;
+}
+
+message Recipe {
+  string id = 1;
+  string name = 2;
+  repeated string ingredients = 3;
+  int32 calories = 4;
+  double protein = 5;
+  double fats = 6;
+  double carbs = 7;
+  string goal = 8;
+  repeated string tags = 9;
+  int32 prep_time = 10;
+  string created_at = 11;
+}
+
+message RecipeList {
+  repeated Recipe recipes = 1;
+}
